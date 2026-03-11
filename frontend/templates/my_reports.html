@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Reports - Health Diagnostic Lab</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; margin: 15px; text-decoration: none; }
+        .container { padding: 20px; max-width: 800px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #4CAF50; color: white; }
+        .btn { background: #2196F3; color: white; padding: 8px 15px; text-decoration: none; border-radius: 3px; }
+        .no-reports { text-align: center; padding: 30px; color: #666; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('patient_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+    
+    <div class="container">
+        <h2>My Reports</h2>
+        
+        {% if reports %}
+        <table>
+            <tr>
+                <th>Report ID</th>
+                <th>Test Name</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.id }}</td>
+                <td>{{ report.test_name }}</td>
+                <td>{{ report.booking_date }}</td>
+                <td><button class="btn">Download PDF</button></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="no-reports">
+            <p>No reports available yet.</p>
+            <p>Reports will appear here after the lab uploads them.</p>
+        </div>
+        {% endif %}
+        
+        <p style="margin-top: 20px;">
+            <a href="{{ url_for('patient_dashboard') }}">Back to Dashboard</a>
+        </p>
+    </div>
+</body>
+</html>
+

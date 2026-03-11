@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Health Diagnostic Lab</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; margin: 15px; text-decoration: none; }
+        .container { padding: 20px; max-width: 1200px; margin: auto; }
+        .stats { display: flex; justify-content: space-around; flex-wrap: wrap; margin: 20px 0; }
+        .stat-card { background: #f0f0f0; padding: 20px; margin: 10px; border-radius: 5px; text-align: center; min-width: 200px; }
+        .stat-card h3 { margin: 0; color: #333; }
+        .stat-card p { font-size: 24px; font-weight: bold; color: #4CAF50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #2196F3; color: white; }
+        .btn { background: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        .status-pending { color: orange; font-weight: bold; }
+        .status-completed { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('upload_report') }}">Upload Report</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+    
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <p>{{ total_patients }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <p>{{ total_bookings }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Reports Pending</h3>
+                <p>{{ pending_reports }}</p>
+            </div>
+        </div>
+        
+        <p>
+            <a href="{{ url_for('upload_report') }}" class="btn">Upload Report</a>
+        </p>
+        
+        <hr>
+        
+        <h3>Booking List</h3>
+        {% if bookings %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Test Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.patient_name }}</td>
+                <td>{{ booking.test_name }}</td>
+                <td>{{ booking.booking_date }}</td>
+                <td>{{ booking.booking_time }}</td>
+                <td class="status-{{ booking.status|lower }}">{{ booking.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No bookings found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+

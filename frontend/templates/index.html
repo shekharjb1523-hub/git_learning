@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Diagnostic Lab</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; margin: 15px; text-decoration: none; font-size: 16px; }
+        .hero { background: rgb(252, 246, 246); padding: 50px; text-align: center; }
+        .content { padding: 20px; max-width: 800px; margin: auto; }
+        .tests { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 30px; }
+        .test-card { border: 1px solid #ddd; padding: 20px; margin: 10px; border-radius: 5px; width: 200px; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+    
+    <div class="hero">
+        <h1>Health Diagnostic Lab</h1>
+        <p>Your trusted partner for accurate medical tests and diagnostics</p>
+    </div>
+    
+    <div class="content">
+        <h2>Popular Tests</h2>
+        <div class="tests">
+            <div class="test-card">
+                <h3>Blood Test</h3>
+                <p>Complete blood count and more</p>
+            </div>
+            <div class="test-card">
+                <h3>Thyroid Test</h3>
+                <p>TSH, T3, T4 levels</p>
+            </div>
+            <div class="test-card">
+                <h3>Diabetes Test</h3>
+                <p>Blood sugar and HbA1c</p>
+            </div>
+        </div>
+        
+        <h3>Why Choose Us?</h3>
+        <ul>
+            <li>State-of-the-art laboratory equipment</li>
+            <li>Experienced medical professionals</li>
+            <li>Quick and accurate results</li>
+            <li>Online booking and reports</li>
+        </ul>
+        
+        <p style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('register') }}"><button style="padding: 15px 30px; font-size: 16px;">Book Now</button></a>
+        </p>
+    </div>
+</body>
+</html>
+
